@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理面板</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .admin-header {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .admin-nav {
+            background: #34495e;
+            padding: 1rem 2rem;
+        }
+        .admin-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        .admin-nav a {
+            color: white;
+            text-decoration: none;
+        }
+        .admin-content {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-header">
+        <h1>🦊 博客管理面板</h1>
+        <button onclick="logout()">退出登录</button>
+    </div>
+    
+    <nav class="admin-nav">
+        <ul>
+            <li><a href="#overview">概览</a></li>
+            <li><a href="#posts">文章管理</a></li>
+            <li><a href="#settings">设置</a></li>
+        </ul>
+    </nav>
+
+    <div class="admin-content">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>总文章数</h3>
+                <p id="totalPosts">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>今日访问</h3>
+                <p>0</p>
+            </div>
+        </div>
+        
+        <section id="post-management">
+            <h2>文章管理</h2>
+            <button onclick="createNewPost()">新建文章</button>
+            <div id="postsList">
+                <!-- 文章列表 -->
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // 检查登录状态
+        if (!localStorage.getItem('adminLoggedIn')) {
+            window.location.href = 'index.html';
+        }
+
+        function logout() {
+            localStorage.removeItem('adminLoggedIn');
+            window.location.href = 'index.html';
+        }
+
+        function createNewPost() {
+            alert('新建文章功能开发中...');
+        }
+    </script>
+</body>
+</html>
